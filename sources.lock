@@ -1,0 +1,45 @@
+# sources.lock — the single source of truth for every out-of-tree commit this
+# project builds from. A branch name is not a pin: branches move, and a build
+# that cannot be re-run is not a build you can stand behind.
+#
+# Sourced by build.sh, tools/fetch-kernel-source.sh and the apply-* scripts.
+# Env overrides anything here.
+
+# ── Kernel source: Google ACK android14-6.1-lts ──────────────────────────────
+# Stock duchamp kernel: 6.1.138-android14-11-g44bda9e8f6e9-ab13792638
+# (built from common-android14-6.1, Google clang 17.0.2 r487747c).
+# KMI generation 11 on both sides; module_layout 0xea759d7f.
+KERNEL_COMMON_URL="https://android.googlesource.com/kernel/common"
+KERNEL_COMMON_BRANCH="android14-6.1-lts"
+KERNEL_COMMON_UPSTREAM_REF="9025edaf034ac0f9dd9423455934c31b101e807a"   # branch tip 2026-12-20
+KERNEL_COMMON_VERSION="6.1.195"
+
+# ── Toolchain (Neutron clang 24) ─────────────────────────────────────────────
+CLANG_VERSION="neutron-clang-06092026 (clang 24.0.0git, llvm f42c87ba)"
+: "${CLANG_BIN_SHA256=5ddad56ef3504ccc39da055c897ecbed28b5bfa548a8e6db9faf76c95f287438}"   # bin/clang
+
+# ── ksunext variant: KernelSU-Next "Wild" (pershoot dev-susfs) + SusFS v2.4.0 ────
+# Updated 2026-12-20 to latest pershoot/KernelSU-Next dev-susfs (ca03c0f9,
+# "kernel: susfs: Implement coexistence with LKM variant") based on upstream
+# KernelSU-Next/KernelSU-Next dev (637c18ba, "fix(ksud): Fix GKI kernel version
+# check logic"). uapi 7.
+# Version = 30000 + rev-count(VERBASE) = 30000 + 3767 = 33767 (the Kbuild counts
+# ancestors of the upstream dev base only; the Wild commits on top are not counted).
+WILDKSU_REF="ca03c0f9b08dbf74694f3f5480bb39c9df3c43f2"      # pershoot/KernelSU-Next dev-susfs (duchamp-pin-20261220)
+WILDKSU_VERBASE="637c18ba359ea6e63bb7d32e1876853513dc447c"  # merge-base with upstream KernelSU-Next dev
+WILDKSU_VER_EXPECT="33767"                                  # 30000 + rev-count(VERBASE); apply script dies on drift
+SUSFS_UPSTREAM_REF="a660a45bb3c41394d62a91b505e003f0ee6c59f5"  # simonpunk gki-android14-6.1 tip (v2.4.0)
+SUSFS_REF="a660a45bb3c41394d62a91b505e003f0ee6c59f5"        # used verbatim; 50_ patch re-anchored to 6.1.195 locally
+
+# ── Source modifications — VENDORED in patches/ ──────────────────────────────
+# Each patch is generated against KERNEL_COMMON_UPSTREAM_REF and applied with
+# strict `git apply` (patches/series).
+BORE_UPSTREAM="firelzrd/bore-scheduler 10-bore-7.0.0-gki-kabi.patch (BORE 7.0.0 backported to 6.1 CFS with KABI-safe sched_entity packing; upstream's 6.1.y-bore branch is stale at 5.1.0)"
+NTSYNC_UPSTREAM="torvalds/linux v6.14 drivers/misc/ntsync.c + fixes 61611481f7b5, 180a232ea780"
+REFLEX_UPSTREAM="firelzrd/reflex@f0a6678 (Reflex v0.4.0 CPUFreq governor backported to 6.1, mW EM shim)"
+BALANCE_UPSTREAM="duchamp_balance for MT6897 4xA510 [0-3] + 3xA715 [4-6] + 1xA715 [7] (cl_cpu = { 0, 4, 7 })"
+ADIOS_UPSTREAM="firelzrd/adios 3.3.0 + the 6.1 RQF_ELVPRIV flush fix (50-adios-3.3.0.patch)"
+KCOMPRESSD_UPSTREAM="firelzrd/kcompressd-unofficial 0.5 (60-kcompressd-0.5-gki.patch, 6.1 port)"
+LE9UO_UPSTREAM="firelzrd/le9uo 1.14 (70-le9uo-1.14.patch, 6.1 port re-anchored to 6.1.195)"
+BBR3_UPSTREAM="google/bbr v3 (80-bbr3-gki-kabi.patch, KABI-packed for 6.1)"
+DS4_UPSTREAM="hid-sony DS4 clone MAC & calibration fallback (90-hid-ds4-clones.patch, from the RS4 v8 patch)"

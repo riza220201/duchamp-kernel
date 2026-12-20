@@ -1,0 +1,17 @@
+# local build state
+.build/
+out/
+dist/
+stock_images/
+*.img
+*.zip
+*.log
+
+# local notes: every markdown file except the root README stays local.
+# (Pattern form only — the file names are not listed here on purpose.)
+*.md
+!/README.md
+
+# local scripts
+release-*.sh
+tools/ota_vendor_probe.py
