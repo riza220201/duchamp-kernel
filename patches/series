@@ -8,6 +8,9 @@
 # build.sh checks the last two after every build: a passing KMI gate proves the
 # ABI, not the feature set — a kernel with these silently dropped gates clean too.
 # 05 has no switch or symbol of its own: gate layer 2 (lib/protect_check.py) verifies it.
+# 01: stock-layout fixmap (revert 21fc7ec, 6.1.189+). Restores the exact fixmap va
+# layout the stock kernel uses (FIX_PGD, bm_pte index); no config switch, no probe symbol.
+01-arm64-fixmap-revert-256k.patch    -                       -
 05-gki-protect-no-module-exports.patch -                       -
 10-bore-7.0.0-gki-kabi.patch          CONFIG_SCHED_BORE        sched_init_bore
 20-ntsync-mainline.patch              CONFIG_NTSYNC            ntsync_misc
