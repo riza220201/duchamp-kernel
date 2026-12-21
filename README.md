@@ -1,6 +1,6 @@
-# PublicSpeaking Kernel — Xiaomi POCO X6 Pro / Redmi Turbo 3 (`duchamp`)
+# PublicSpeaking Kernel — Xiaomi POCO X6 Pro / Redmi K70E (`duchamp`)
 
-A custom GKI kernel for the POCO X6 Pro / Redmi Turbo 3 (MediaTek Dimensity 8300 Ultra,
+A custom GKI kernel for the POCO X6 Pro / Redmi K70E (MediaTek Dimensity 8300 Ultra,
 MT6897), built on Google's `android14-6.1` common kernel with the KMI kept byte-compatible
 with the stock HyperOS kernel (`module_layout 0xea759d7f`): every stock vendor and
 `system_dlkm` module loads unmodified.
